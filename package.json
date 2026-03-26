@@ -1,0 +1,22 @@
+{
+  "name": "kingdom",
+  "version": "1.0.0",
+  "description": "Desktop-first AI kingdom orchestration experience.",
+  "main": "desktop/main.js",
+  "scripts": {
+    "api": "node cloud/api/server.js",
+    "worker": "node cloud/workers/kingdom-worker.js",
+    "desktop": "electron .",
+    "kingdom": "concurrently -k \"npm:api\" \"npm:worker\" \"npm:desktop\"",
+    "smoke": "node scripts/smoke.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "concurrently": "^9.2.1",
+    "electron": "^41.0.4",
+    "express": "^5.2.1"
+  }
+}

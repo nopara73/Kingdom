@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kingdom</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <section class="left-rail panel">
+        <div class="hero-block">
+          <p class="eyebrow">The Hand</p>
+          <h1>Kingdom</h1>
+          <p class="lede" id="runtime-status">The realm is waking.</p>
+        </div>
+
+        <div class="control-stack">
+          <button id="tick-runtime" class="ghost-button">Advance the realm</button>
+          <button id="convene-council" class="ghost-button">Convene the council</button>
+          <button id="open-artifacts" class="ghost-button">Open royal archives</button>
+        </div>
+
+        <div class="chat-shell">
+          <div class="section-head">
+            <p class="eyebrow">Speak To The Hand</p>
+            <span id="hand-thread-meta" class="meta-text"></span>
+          </div>
+          <div id="hand-thread" class="hand-thread"></div>
+          <div class="composer">
+            <textarea
+              id="royal-message"
+              rows="5"
+              placeholder="Issue a command. Example:&#10;run node -e &quot;console.log('hail')&quot;&#10;open https://example.com&#10;create identity House Meridian"
+            ></textarea>
+            <button id="send-royal-message">Send To The Hand</button>
+          </div>
+        </div>
+      </section>
+
+      <main class="center-stage">
+        <section class="panel chamber">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Council Chamber</p>
+              <h2 id="council-title">No council is seated</h2>
+            </div>
+            <span id="council-status" class="meta-pill">awaiting summons</span>
+          </div>
+          <p id="council-summary" class="lede">
+            The Small Council will gather here when a mission needs deliberation.
+          </p>
+          <div id="council-transcript" class="council-transcript"></div>
+          <div id="council-options" class="decision-options"></div>
+        </section>
+
+        <section class="panel missions-panel">
+          <div class="section-head">
+            <p class="eyebrow">Missions</p>
+            <span id="mission-count" class="meta-text"></span>
+          </div>
+          <div id="missions" class="mission-list"></div>
+        </section>
+      </main>
+
+      <section class="right-rail">
+        <section class="panel">
+          <div class="section-head">
+            <p class="eyebrow">Realm State</p>
+            <span id="health-caption" class="meta-text"></span>
+          </div>
+          <div id="health-cards" class="metric-cards"></div>
+        </section>
+
+        <section class="panel">
+          <div class="section-head">
+            <p class="eyebrow">Queued And Guarded Actions</p>
+            <span id="action-caption" class="meta-text"></span>
+          </div>
+          <div id="actions" class="stack-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="section-head">
+            <p class="eyebrow">Identities</p>
+            <span class="meta-text">Kingdom-owned only</span>
+          </div>
+          <div id="identities" class="stack-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="section-head">
+            <p class="eyebrow">Live Chronicle</p>
+            <span class="meta-text">event stream</span>
+          </div>
+          <div id="activity" class="stack-list"></div>
+        </section>
+      </section>
+    </div>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>
